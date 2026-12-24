@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">AI Passport Music Box</title>
+  <desc id="desc">README cover showing four pixel-art theme screens and the AI Passport device.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101d"/>
+      <stop offset="0.55" stop-color="#0a1c30"/>
+      <stop offset="1" stop-color="#06101d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2ec8a0" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#1a5f86" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#06101d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd66b" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#ffd66b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="shot-clip" clipPathUnits="objectBoundingBox"><rect x="0" y="0" width="1" height="1" rx="0.08125" ry="0.061"/></clipPath>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#warm)" opacity="0.55"/>
+  <rect x="71" y="42" width="4" height="4" fill="#fff8e8" opacity="0.55"/><rect x="190" y="24" width="3" height="3" fill="#fff8e8" opacity="0.35"/><rect x="338" y="47" width="4" height="4" fill="#fff8e8" opacity="0.45"/><rect x="452" y="22" width="3" height="3" fill="#fff8e8" opacity="0.3"/><rect x="671" y="42" width="4" height="4" fill="#fff8e8" opacity="0.5"/><rect x="768" y="96" width="3" height="3" fill="#fff8e8" opacity="0.35"/><rect x="804" y="530" width="4" height="4" fill="#fff8e8" opacity="0.35"/><rect x="1190" y="160" width="3" height="3" fill="#fff8e8" opacity="0.4"/><rect x="1224" y="322" width="4" height="4" fill="#fff8e8" opacity="0.3"/><rect x="1206" y="520" width="3" height="3" fill="#fff8e8" opacity="0.45"/><rect x="760" y="664" width="3" height="3" fill="#fff8e8" opacity="0.3"/><rect x="34" y="560" width="4" height="4" fill="#fff8e8" opacity="0.3"/><rect x="118" y="700" width="3" height="3" fill="#fff8e8" opacity="0.3"/><rect x="960" y="28" width="3" height="3" fill="#fff8e8" opacity="0.4"/><rect x="1110" y="36" width="4" height="4" fill="#fff8e8" opacity="0.3"/><rect x="880" y="668" width="3" height="3" fill="#fff8e8" opacity="0.3"/><rect x="1244" y="54" width="3" height="3" fill="#fff8e8" opacity="0.25"/>
+  <circle cx="1018" cy="358" r="310" fill="url(#glow)"/>
+  <circle cx="1018" cy="358" r="286" fill="none" stroke="#ffd66b" stroke-opacity="0.13" stroke-width="1.5"/>
+  <circle cx="1018" cy="358" r="238" fill="none" stroke="#7fd7c2" stroke-opacity="0.08" stroke-width="1"/>
+
+  <g id="title-block" font-family="Noto Sans CJK SC, PingFang SC, -apple-system, Segoe UI, sans-serif">
+    <text x="56" y="78" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="20" font-weight="500" letter-spacing="2.6" fill="#ffd66b">FOLOTOY AI PASSPORT</text>
+    <text x="366" y="78" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="18" letter-spacing="1.4" fill="#7f9bb4">/ ESP32-C3</text>
+    <polygon points="720.0,121.0 724.1,132.3 736.2,132.7 726.7,140.2 730.0,151.8 720.0,145.0 710.0,151.8 713.3,140.2 703.8,132.7 715.9,132.3" fill="#ffd66b" opacity="0.95"/>
+    <text x="56" y="158" font-size="58" font-weight="800" letter-spacing="-0.5" fill="#fff8e8">AI Passport Music Box</text>
+    <text x="56" y="214" font-size="27" font-weight="600" fill="#ffd66b">A pocket music box for snowy Christmas nights.</text>
+    <text x="56" y="258" font-size="21" font-weight="400" fill="#b9c9da">120×160 snow globe · 4 themes · 6 classic melodies</text>
+    <text x="56" y="290" font-size="21" font-weight="400" fill="#b9c9da">Shake to wind; each wind queues up to three playthroughs</text>
+    <rect x="56" y="318" width="118" height="42" rx="21" fill="#ffffff" fill-opacity="0.06" stroke="#ffd66b" stroke-opacity="0.32"/><text x="115" y="346" text-anchor="middle" font-family="Noto Sans CJK SC, PingFang SC, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#ffe9b3">4 themes</text><rect x="186" y="318" width="108" height="42" rx="21" fill="#ffffff" fill-opacity="0.06" stroke="#ffd66b" stroke-opacity="0.32"/><text x="240" y="346" text-anchor="middle" font-family="Noto Sans CJK SC, PingFang SC, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#ffe9b3">6 songs</text><rect x="306" y="318" width="164" height="42" rx="21" fill="#ffffff" fill-opacity="0.06" stroke="#ffd66b" stroke-opacity="0.32"/><text x="388" y="346" text-anchor="middle" font-family="Noto Sans CJK SC, PingFang SC, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#ffe9b3">Shake to wind</text><rect x="482" y="318" width="104" height="42" rx="21" fill="#ffffff" fill-opacity="0.06" stroke="#ffd66b" stroke-opacity="0.32"/><text x="534" y="346" text-anchor="middle" font-family="Noto Sans CJK SC, PingFang SC, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#ffe9b3">Offline</text>
+    <text x="56" y="407" font-size="20" font-weight="700" fill="#ffd66b">FOUR PIXEL THEMES</text>
+  </g>
+
+  <g id="theme-captures">
+    <g id="card-01"><rect x="58" y="430" width="160" height="213" rx="13" fill="#02070d" opacity="0.55"/><image href="screens/theme-silent-night.png" x="56" y="426" width="160" height="213" preserveAspectRatio="xMidYMid slice" clip-path="url(#shot-clip)"/><rect x="56" y="426" width="160" height="213" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/><text x="60" y="669" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="17" font-weight="600" fill="#ffd66b">01</text><text x="88" y="669" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="17" font-weight="500" fill="#dce8f5" letter-spacing="0.2">SILENT NIGHT</text></g><g id="card-02"><rect x="236" y="430" width="160" height="213" rx="13" fill="#02070d" opacity="0.55"/><image href="screens/theme-candy-cane.png" x="234" y="426" width="160" height="213" preserveAspectRatio="xMidYMid slice" clip-path="url(#shot-clip)"/><rect x="234" y="426" width="160" height="213" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/><text x="238" y="669" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="17" font-weight="600" fill="#ffd66b">02</text><text x="266" y="669" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="17" font-weight="500" fill="#dce8f5" letter-spacing="0.2">CANDY CANE</text></g><g id="card-03"><rect x="414" y="430" width="160" height="213" rx="13" fill="#02070d" opacity="0.55"/><image href="screens/theme-fireside.png" x="412" y="426" width="160" height="213" preserveAspectRatio="xMidYMid slice" clip-path="url(#shot-clip)"/><rect x="412" y="426" width="160" height="213" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/><text x="416" y="669" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="17" font-weight="600" fill="#ffd66b">03</text><text x="444" y="669" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="17" font-weight="500" fill="#dce8f5" letter-spacing="0.2">FIRESIDE</text></g><g id="card-04"><rect x="592" y="430" width="160" height="213" rx="13" fill="#02070d" opacity="0.55"/><image href="screens/theme-aurora.png" x="590" y="426" width="160" height="213" preserveAspectRatio="xMidYMid slice" clip-path="url(#shot-clip)"/><rect x="590" y="426" width="160" height="213" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/><text x="594" y="669" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="17" font-weight="600" fill="#ffd66b">04</text><text x="622" y="669" font-family="Noto Sans Mono CJK SC, ui-monospace, Menlo, monospace" font-size="17" font-weight="500" fill="#dce8f5" letter-spacing="0.2">AURORA</text></g>
+  </g>
+
+  <g id="device">
+    <polygon points="806.0,102.0 811.9,117.9 828.8,118.6 815.5,129.1 820.1,145.4 806.0,136.0 791.9,145.4 796.5,129.1 783.2,118.6 800.1,117.9" fill="#ffd66b" opacity="0.6"/>
+    <image href="device-silent-night.png" x="830" y="62" width="377" height="580"/>
+  </g>
+</svg>

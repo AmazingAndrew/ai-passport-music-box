@@ -135,6 +135,104 @@ run_static_checks() {
         tests/test_bsp_audio_recovery.c components/bsp/src/bsp_es8311_sleep_check.c \
         -o "${test_dir}/test_bsp_audio_recovery"
     "${test_dir}/test_bsp_audio_recovery"
+    # Music Box application host tests (replace the baseline demo on this branch).
+    if [[ "${demo_present}" == 1 ]]; then
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+            tests/test_ui_pixel_math.c main/ui_pixel_math.c \
+            -o "${test_dir}/test_ui_pixel_math"
+        "${test_dir}/test_ui_pixel_math"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+            tests/test_demo_navigation.c main/demo_navigation.c \
+            -o "${test_dir}/test_demo_navigation"
+        "${test_dir}/test_demo_navigation"
+    fi
+    # key_guard.h is reusable; test its behaviour whenever a branch keeps it.
+    if [[ -f main/key_guard.h ]]; then
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+            tests/test_key_guard.c -o "${test_dir}/test_key_guard"
+        "${test_dir}/test_key_guard"
+    fi
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/bsp/src \
+        tests/test_bsp_display_rounding.c components/bsp/src/bsp_display_rounding.c \
+        -o "${test_dir}/test_bsp_display_rounding"
+    "${test_dir}/test_bsp_display_rounding"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/bsp/include \
+        tests/test_bsp_display_capture.c components/bsp/src/bsp_display_capture.c \
+        -o "${test_dir}/test_bsp_display_capture"
+    "${test_dir}/test_bsp_display_capture"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/bsp/src \
+        tests/test_bsp_es8311_sleep_check.c components/bsp/src/bsp_es8311_sleep_check.c \
+        -o "${test_dir}/test_bsp_es8311_sleep_check"
+    "${test_dir}/test_bsp_es8311_sleep_check"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror \
+        -Itests/battery_stubs -Itests/bsp_stubs -Icomponents/bsp/include \
+        tests/test_bsp_battery.c -o "${test_dir}/test_bsp_battery"
+    "${test_dir}/test_bsp_battery"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror \
+        -Itests/battery_stubs -Itests/bsp_stubs -Icomponents/bsp/include \
+        tests/test_bsp_motion.c components/bsp/src/bsp_motion.c \
+        -o "${test_dir}/test_bsp_motion"
+    "${test_dir}/test_bsp_motion"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror \
+        -Itests/bsp_stubs -Icomponents/bsp/include \
+        tests/test_bsp_button.c -o "${test_dir}/test_bsp_button"
+    "${test_dir}/test_bsp_button"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror \
+        -Itests/bsp_stubs -Icomponents/bsp/include \
+        tests/test_bsp_lvgl_init.c components/bsp/src/bsp_display_rounding.c \
+        components/bsp/src/bsp_display_capture.c \
+        -o "${test_dir}/test_bsp_lvgl_init"
+    "${test_dir}/test_bsp_lvgl_init"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror \
+        -Itests/audio_stubs -Icomponents/bsp/include -Icomponents/bsp/src \
+        tests/test_bsp_audio_recovery.c components/bsp/src/bsp_es8311_sleep_check.c \
+        -o "${test_dir}/test_bsp_audio_recovery"
+    "${test_dir}/test_bsp_audio_recovery"
+    # Music Box application host tests (replace the baseline demo on this branch).
+    if [[ -f main/mbox_control.c ]]; then
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_songs.c main/mbox_songs.c main/mbox_scene.c main/mbox_snow.c \
+            -o "${test_dir}/test_mbox_songs"
+        "${test_dir}/test_mbox_songs"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_control.c main/mbox_control.c main/mbox_songs.c \
+            -o "${test_dir}/test_mbox_control"
+        "${test_dir}/test_mbox_control"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_power.c -o "${test_dir}/test_mbox_power"
+        "${test_dir}/test_mbox_power"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_session.c -o "${test_dir}/test_mbox_session"
+        "${test_dir}/test_mbox_session"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_wake.c main/mbox_wake.c \
+            -o "${test_dir}/test_mbox_wake"
+        "${test_dir}/test_mbox_wake"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_layout.c main/mbox_scene.c main/mbox_snow.c main/mbox_songs.c \
+            -o "${test_dir}/test_mbox_layout"
+        "${test_dir}/test_mbox_layout"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_snow.c main/mbox_snow.c \
+            -o "${test_dir}/test_mbox_snow"
+        "${test_dir}/test_mbox_snow"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_synth.c main/mbox_synth.c -lm \
+            -o "${test_dir}/test_mbox_synth"
+        "${test_dir}/test_mbox_synth"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_motion.c main/mbox_motion.c \
+            -o "${test_dir}/test_mbox_motion"
+        "${test_dir}/test_mbox_motion"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_wind.c main/mbox_wind.c \
+            -o "${test_dir}/test_mbox_wind"
+        "${test_dir}/test_mbox_wind"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_player.c main/mbox_player.c main/mbox_synth.c main/mbox_songs.c -lm \
+            -o "${test_dir}/test_mbox_player"
+        "${test_dir}/test_mbox_player"
+    fi
     if [[ "${demo_present}" == 1 ]]; then
         for demo in audio low_power ble wifi; do
             "${CC:-cc}" -std=c11 -Wall -Wextra -Werror \
