@@ -76,7 +76,13 @@ lv_display_t *bsp_lvgl_init(void) {
             ESP_LOGE(TAG, "LVGL port 初始化未完成，需重启后重试");
             return NULL;
         }
-        const lvgl_port_cfg_t pc = ESP_LVGL_PORT_INIT_CONFIG();
+        lvgl_port_cfg_t pc = ESP_LVGL_PORT_INIT_CONFIG();
+        // 默认优先级 4 与 motion 同级且高于 battery(3)/main(1)，全屏刷屏时会
+        // 压住体感、电量与主循环。降到 2：audio(6)/motion(4)/battery(3) 均可
+        // 抢占渲染；任务自身由 esp_lvgl_port 在每轮 lv_timer_handler 后 delay，
+        // 应用侧再用 100ms 帧节拍留出 IDLE 喂狗窗口。C3 只有单核，显式绑定 0。
+        pc.task_priority = 2;
+        pc.task_affinity = 0;
         if (lvgl_port_init(&pc) != ESP_OK) {
             s_port_init_failed = true;
             ESP_LOGE(TAG, "lvgl_port_init 失败，需重启后重试");

@@ -8,10 +8,13 @@ static lv_display_t display;
 static int panel_present = 1, lock_depth, port_live, display_live, callback_live;
 static int fail_lock, fail_port, fail_display, fail_event, init_calls, unlocked_flushes;
 static int panel_token, io_token;
+static lvgl_port_cfg_t last_cfg;
 esp_lcd_panel_handle_t bsp_display_panel(void) { return panel_present ? &panel_token : NULL; }
 esp_lcd_panel_io_handle_t bsp_display_io(void) { return &io_token; }
 esp_err_t lvgl_port_init(const lvgl_port_cfg_t *cfg) {
-    (void)cfg; ++init_calls; assert(!port_live);
+    assert(cfg != NULL);
+    last_cfg = *cfg;
+    ++init_calls; assert(!port_live);
     if (fail_port) return ESP_ERR_NO_MEM;
     port_live = 1; return ESP_OK;
 }
@@ -71,6 +74,9 @@ int main(void) {
     fail_event = 1; expect_failure(); fail_event = 0;
     assert(bsp_lvgl_init() == &display);
     assert(init_calls == retained_init_calls); // Display retries reuse the port.
+    assert(last_cfg.task_priority == 2); // 低于 audio/motion/battery，避免压住它们。
+    assert(last_cfg.task_affinity == 0); // ESP32-C3 单核，显式绑定 CPU0。
+    assert(last_cfg.timer_period_ms == 5); // 保留 port 的 LVGL tick 周期。
     assert(callback_live && !lock_depth && unlocked_flushes == 1);
     const int before = init_calls;
     assert(bsp_lvgl_init() == &display && init_calls == before);

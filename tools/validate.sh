@@ -202,6 +202,9 @@ run_static_checks() {
             tests/test_mbox_power.c -o "${test_dir}/test_mbox_power"
         "${test_dir}/test_mbox_power"
         "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
+            tests/test_mbox_pacing.c -o "${test_dir}/test_mbox_pacing"
+        "${test_dir}/test_mbox_pacing"
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \
             tests/test_mbox_session.c -o "${test_dir}/test_mbox_session"
         "${test_dir}/test_mbox_session"
         "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -Imain \

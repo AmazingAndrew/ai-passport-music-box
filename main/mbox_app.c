@@ -30,6 +30,7 @@
 
 #include "mbox_control.h"
 #include "mbox_motion.h"
+#include "mbox_pacing.h"
 #include "mbox_player.h"
 #include "mbox_power.h"
 #include "mbox_session.h"
@@ -44,9 +45,11 @@ static const char *TAG = "mbox";
 #define AUDIO_CHUNK 1024
 
 // 240x320 全屏图像每帧要经 LVGL 拉伸 + 80MHz SPI 分条刷屏,约 40ms。
-// 取 50ms(20fps)给主循环留出真正的睡眠窗口,避免高优先级刷屏任务和
-// 主循环把 IDLE 饿死(触发 task_wdt);动画按实际经过毫秒推进,不随帧率漂移。
-#define UI_TICK_MS 50
+// 原 50ms(20fps)时刷屏占用约 80% CPU，叠加音频/体感/主循环后无 IDLE 窗口，
+// 真机触发 task_wdt(IDLE CPU0 未喂狗，占用者 taskLVGL)。改为 100ms(10fps)，
+// 每帧留出约 60ms 休眠；再配合 mbox_pacing_sleep_ms 在超帧时不追帧、强制睡满
+// 一个周期，保证 IDLE 每 5s 看门狗窗口内都能获得调度。动画仍按实际毫秒推进。
+#define UI_TICK_MS 100
 #define WIND_TOAST_MS 1200
 #define THEME_TOAST_MS 1500
 #define VOLUME_TOAST_MS 1500
@@ -752,7 +755,6 @@ void mbox_app_start(void)
     s_last_activity_ms = now_ms();
     s_last_frame_ms = s_last_activity_ms;
 
-    TickType_t last_wake = xTaskGetTickCount();
     for (;;) {
         const int64_t now = now_ms();
         uint32_t frame_dt = (uint32_t)(now - s_last_frame_ms);
@@ -784,6 +786,11 @@ void mbox_app_start(void)
         if (s_screen_on) {
             ui_update_now(frame_dt);
         }
-        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(UI_TICK_MS));
+
+        // 以"本轮实际工作耗时"补齐帧周期；若工作已超过一个周期，不追赶欠帧，
+        // 而是完整休眠一个周期。相比 vTaskDelayUntil 在欠帧时立即返回，这里
+        // 保证主循环每轮都以阻塞延时结束，把 CPU 稳定让给 IDLE 任务喂狗。
+        const uint32_t work_ms = (uint32_t)(now_ms() - now);
+        vTaskDelay(pdMS_TO_TICKS(mbox_pacing_sleep_ms(UI_TICK_MS, work_ms)));
     }
 }
