@@ -63,6 +63,14 @@
 
 ## 快速开始
 
+### 在 FoloToy 社区安装（推荐）
+
+前往中文社区玩法页，按页面指引直接安装到 AI Passport，无需搭建本地开发环境：
+
+**中文版：** https://ai-passport.folotoy.cn/plays/3674/
+
+### 本地编译与手动刷入
+
 需要 **ESP-IDF 5.5.3**，目标芯片 **ESP32-C3**（8 MB Flash，无 PSRAM）。
 
 ```bash
