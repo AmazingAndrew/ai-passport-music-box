@@ -49,7 +49,7 @@ def build(lang: str) -> str:
         "eyebrow_right": "ESP32-C3",
         "title": "AI Passport 八音盒" if zh else "AI Passport Music Box",
         "title_size": 68 if zh else 58,
-        "tagline": "把一场雪夜八音盒，握在手心。" if zh else "A pocket music box for snowy Christmas nights.",
+        "tagline": "把一只雪夜八音盒，握在手心" if zh else "A pocket music box for snowy Christmas nights.",
         "tagline_size": 30 if zh else 27,
         "desc1": (
             "120×160 像素雪景球 · 4 套圣诞主题 · 6 首经典旋律"
